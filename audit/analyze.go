@@ -142,6 +142,10 @@ func Analyze(ctx context.Context, cfg Config) (Report, error) {
 	if err != nil {
 		return Report{}, err
 	}
+	// go list reports symlink-resolved directories (e.g. /private/var on macOS).
+	if r, err := filepath.EvalSymlinks(root); err == nil {
+		root = r
+	}
 	a := &analyzer{cfg: cfg, root: root, files: map[string]*EmbeddedFile{}}
 	rep := Report{SchemaVersion: ReportSchemaVersion}
 	if rep.GoVersion, err = a.goOutput(ctx, nil, "env", "GOVERSION"); err != nil {

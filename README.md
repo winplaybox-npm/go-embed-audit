@@ -106,7 +106,7 @@ if rep.Failed(audit.SeverityError) { os.Exit(1) }
 ## GitHub Actions
 
 ```yaml
-- uses: actions/setup-go@v6
+- uses: actions/setup-go@v7
   with: { go-version: stable }
 - run: go install github.com/winplaybox-npm/go-embed-audit/cmd/go-embed-audit@latest
 - run: go-embed-audit scan -format sarif -o embed.sarif -fail-on error
